@@ -24,6 +24,7 @@ winget install --exact --id LocalSend.LocalSend
 winget install --exact --id Nextcloud.NextcloudDesktop
 winget install --exact --id Klocman.BulkCrapUninstaller
 winget install --exact --id Devolutions.UniGetUI
+winget install --exact --id Ray-lea.Argus
 winget install --exact --id ch.LosslessCut
 winget install --exact --id OBSProject.OBSStudio
 winget install --exact --id Parsec.Parsec
@@ -56,6 +57,7 @@ If the first line asks you to agree to winget's source terms, type `Y` and press
 | Nearby Share | [**LocalSend**](https://localsend.org) | Sends files between Windows, Android, iOS, Linux and macOS over the local network. |
 | OneDrive | [**Nextcloud**](https://nextcloud.com) | Syncs files to your own Nextcloud server, or a hosted one. |
 | Settings → Apps | [**Bulk Crap Uninstaller**](https://github.com/Klocman/Bulk-Crap-Uninstaller) + [**UniGetUI**](https://github.com/Devolutions/UniGetUI) | Bulk silent uninstall. One window to update apps from winget, Scoop and Chocolatey. |
+| Task Manager | [**Argus**](https://github.com/Ray-lea/Argus) | Processes, performance, services and startup apps in one window, resident in the system tray. |
 | Clipchamp | [**LosslessCut**](https://losslesscut.com) | Trims video without re-encoding. |
 | Game Bar recorder | [**OBS Studio**](https://obsproject.com) | Recording and streaming controls that Game Bar does not have. |
 | Remote Desktop | [**Parsec**](https://parsec.app) | Remote access and game streaming from another PC or a phone. |
