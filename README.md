@@ -9,6 +9,7 @@ git clone https://github.com/El3ubid/windows-setup.git
 cd windows-setup
 .\install.ps1            # core replacements
 .\install.ps1 -DevTools  # core + developer tools
+.\install.ps1 -Extras    # core + extras below
 .\tweaks.ps1             # settings changes, listed below
 ```
 
@@ -19,11 +20,15 @@ Requires [winget](https://learn.microsoft.com/windows/package-manager/winget/) (
 | Windows default | Replace with | Why |
 |---|---|---|
 | Edge | **Brave** (`Brave.Brave`) — alt: Firefox | Blocks tracking and ads by default. No Microsoft account needed. Firefox is the non-Chromium option. |
+| Mail and Calendar | **Thunderbird** (`Mozilla.Thunderbird`) | Mail, calendar and contacts in one app. |
 | Console host + PowerShell 5.1 | **Windows Terminal** (`Microsoft.WindowsTerminal`) + **PowerShell 7** (`Microsoft.PowerShell`) | Tabs and panes in one window. PowerShell 7 is newer than 5.1; 5.1 stays installed for older scripts. |
 | Notepad | **Notepad++** (`Notepad++.Notepad++`), **VS Code** (`Microsoft.VisualStudioCode`) for projects | Syntax highlighting and encoding detection. |
+| Explorer | **Files** (`FilesCommunity.Files`) | Tabbed file manager with a modern interface. Set it as the default file manager in its settings if you prefer it over Explorer. |
 | Explorer ZIP folders | **NanaZip** (`M2Team.NanaZip`) + **7-Zip** (`7zip.7zip`) | NanaZip adds 7-Zip to the modern right-click menu. 7-Zip opens most archive formats. |
 | Photos | **ImageGlass** (`DuongDieuPhap.ImageGlass`) | Opens RAW, HEIC, AVIF and WebP, with no account or cloud sync. |
+| Paint | **Paint.NET** (`dotPDN.PaintDotNet`) | Layers and common edits without a subscription. For drawing from scratch, see Krita under Extras. |
 | Media Player / Films & TV | **mpv** (`shinchiro.mpv`) — alt: **VLC** (`VideoLAN.VLC`) | mpv: small and keyboard-driven, no GUI. VLC: GUI player with wide codec support. |
+| Voice Recorder | **Audacity** (`Audacity.Audacity`) | Records and edits audio files. |
 | Edge PDF viewer | **SumatraPDF** (`SumatraPDF.SumatraPDF`) | Remembers your reading position and the last file opened. |
 | Windows Calculator | **[FXCalc](https://github.com/El3ubid/fxcalc/releases)** | Offline calculator and currency converter, 165 currencies bundled. My project; portable exe, not on winget yet. |
 | Windows Search | **Flow Launcher** (`Flow-Launcher.Flow-Launcher`) + **Everything** (`voidtools.Everything`) | Flow Launcher opens apps and runs commands. Everything searches file names on local drives. |
@@ -32,9 +37,25 @@ Requires [winget](https://learn.microsoft.com/windows/package-manager/winget/) (
 | Browser downloads | **AB Download Manager** (`amir1376.ABDownloadManager`) | Resumable downloads with queues and speed limits. Optional. |
 | Nearby Share | **LocalSend** (`LocalSend.LocalSend`) | Sends files between Windows, Android, iOS, Linux and macOS over the local network. |
 | Settings → Apps | **Bulk Crap Uninstaller** (`Klocman.BulkCrapUninstaller`) + **UniGetUI** (`Devolutions.UniGetUI`) | Bulk silent uninstall. One window to update apps from winget, Scoop and Chocolatey. |
+| Task Manager | **System Informer** (`WinsiderSS.SystemInformer`) | Processes, services, startup items and network use in one window. |
 | Clipchamp | **LosslessCut** (`ch.LosslessCut`) | Trims video without re-encoding. |
 | Game Bar recorder | **OBS Studio** (`OBSProject.OBSStudio`) | Recording and streaming controls that Game Bar does not have. |
 | Explorer tweaks | **Windhawk** (`RamenSoftware.Windhawk`) | Small mods for the taskbar, Explorer and start menu. Each mod can be turned off. |
+
+## Extras (optional, `-Extras`)
+
+Not direct replacements — gaps Windows leaves, or tools you may want. None of these run at install time unless you pass `-Extras`.
+
+| Gap | App | Why |
+|---|---|---|
+| Disk space checks | **WizTree** (`AntibodySoftware.WizTree`) | Shows which folders and files use disk space, from NTFS metadata. |
+| Clipboard history | **Ditto** (`Ditto.Ditto`) | Searchable clipboard history stored on your PC, beyond Win+V. |
+| Passwords outside the browser | **Proton Pass** (`Proton.ProtonPass`) | Stores logins and syncs them across devices. |
+| Startup programs | **Autoruns** (`Microsoft.Sysinternals.Autoruns`) | Lists more startup locations than Task Manager. Unticking an entry disables it. |
+| Torrent downloads | **qBittorrent** (`qBittorrent.qBittorrent`) | Open-source torrent client with no bundled offers. |
+| Office documents | **LibreOffice** (`TheDocumentFoundation.LibreOffice`) | Word, Excel and PowerPoint files. Large download. |
+| E-books | **calibre** (`calibre.calibre`) | Manages an ebook library and converts between formats. |
+| Drawing and painting | **Krita** (`KDE.Krita`) | Drawing program for work from a blank canvas. Paint.NET above covers quick edits. |
 
 ## Developer tools (optional, `-DevTools`)
 
