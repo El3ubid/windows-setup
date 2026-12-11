@@ -1,22 +1,38 @@
 # Perfect Windows Setup
 
-Apps I use in place of the Windows defaults, with scripts to install them and change a few settings.
+Apps I use in place of the Windows defaults, and the settings I change after installing them.
 
 ## Install Windows first
 
 Making a bootable Windows USB with Rufus: [Wispy Docs Windows guide](https://wispydocs.pages.dev/windows/) — editions, clean installation and Rufus options.
 
-**Quick start** (fresh Windows):
+## Install the apps
+
+In PowerShell, run the lines for the apps you want:
 
 ```powershell
-git clone https://github.com/El3ubid/windows-setup.git
-cd windows-setup
-.\install.ps1            # core replacements
-.\install.ps1 -DevTools  # core + developer tools
-.\tweaks.ps1             # settings changes, listed below
+winget install --exact --id Brave.Brave
+winget install --exact --id Microsoft.PowerShell
+winget install --exact --id Notepad++.Notepad++
+winget install --exact --id Google.Antigravity
+winget install --exact --id M2Team.NanaZip
+winget install --exact --id DuongDieuPhap.ImageGlass
+winget install --exact --id shinchiro.mpv
+winget install --exact --id Flow-Launcher.Flow-Launcher
+winget install --exact --id amir1376.ABDownloadManager
+winget install --exact --id LocalSend.LocalSend
+winget install --exact --id Nextcloud.NextcloudDesktop
+winget install --exact --id Klocman.BulkCrapUninstaller
+winget install --exact --id Devolutions.UniGetUI
+winget install --exact --id ch.LosslessCut
+winget install --exact --id OBSProject.OBSStudio
+winget install --exact --id Parsec.Parsec
+winget install --exact --id RamenSoftware.Windhawk
+winget install --exact --id AntibodySoftware.WizTree
+# FXCalc is not on winget: download the exe from https://github.com/El3ubid/fxcalc
 ```
 
-Requires [winget](https://learn.microsoft.com/windows/package-manager/winget/) (built into Windows 11; on Windows 10 install "App Installer" from the Microsoft Store). Winget package IDs are in `install.ps1`.
+Requires [winget](https://learn.microsoft.com/windows/package-manager/winget/) (built into Windows 11; on Windows 10 install "App Installer" from the Microsoft Store).
 
 ## Replace the defaults
 
@@ -40,7 +56,18 @@ Requires [winget](https://learn.microsoft.com/windows/package-manager/winget/) (
 | Explorer tweaks | [**Windhawk**](https://windhawk.net) | Small mods for the taskbar, Explorer and start menu. Each mod can be turned off. |
 | Storage settings | [**WizTree**](https://diskanalyzer.com) | Shows which folders use disk space, read from NTFS metadata. |
 
-## Developer tools (optional, `-DevTools`)
+## Developer tools (optional)
+
+Same winget pattern:
+
+```powershell
+winget install --exact --id Git.Git
+winget install --exact --id GitHub.cli
+winget install --exact --id Rustlang.Rustup
+winget install --exact --id Oven-sh.Bun
+winget install --exact --id Anomaly.OpenCode
+winget install --exact --id yorukot.superfile
+```
 
 | Tool | Why |
 |---|---|
@@ -51,9 +78,9 @@ Requires [winget](https://learn.microsoft.com/windows/package-manager/winget/) (
 | [**OpenCode**](https://opencode.ai) | AI coding agent that runs in the terminal. |
 | [**superfile**](https://github.com/yorukot/superfile) | File manager for the terminal. |
 
-## Settings to flip (`tweaks.ps1`)
+## Settings to flip
 
-Registry values the script writes, listed here so you can read them before running it:
+Change these after installing the apps:
 
 1. **Show file extensions** in Explorer
 2. **Classic right-click menu** on Windows 11
@@ -61,11 +88,11 @@ Registry values the script writes, listed here so you can read them before runni
 4. **Advertising and suggestions off**: advertising ID, tailored experiences, start-menu and lock-screen suggestions, tips
 5. **Widgets and search highlights off**: hides the Widgets button and turns off Bing highlights in Search
 
-To undo a tweak, delete the value named in `tweaks.ps1` under the same key. The script writes only the values listed in the file.
+Each one can be changed back in Settings or Registry Editor.
 
 ## Notes
 
-- This list comes from my Windows 11 PC (Ryzen, NVIDIA), checked against a Bulk Crap Uninstaller export on 2026-12-11. Remove rows you do not want; the app list is at the top of `install.ps1`.
+- This list comes from my Windows 11 PC (Ryzen, NVIDIA), checked against a Bulk Crap Uninstaller export on 2026-12-11. It is a guide, not a script: install only the rows you want.
 - Apps install through winget and uninstall from Settings or Bulk Crap Uninstaller.
 - FXCalc is my own project. Windhawk mods are third-party scripts; read a mod before enabling it.
 
