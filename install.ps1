@@ -28,10 +28,10 @@ $core = @(
     '7zip.7zip'                        # archives (any format)
     'DuongDieuPhap.ImageGlass'         # image viewer (Photos)
     'shinchiro.mpv'                    # video player (Media Player)
-    'VideoLAN.VLC'                     # video player alt (GUI, plays anything)
+    'VideoLAN.VLC'                     # video player alt (GUI)
     'SumatraPDF.SumatraPDF'            # PDF viewer (Edge)
     'Flow-Launcher.Flow-Launcher'      # launcher (Windows Search)
-    'voidtools.Everything'             # instant file search
+    'voidtools.Everything'             # filename search
     'ShareX.ShareX'                    # screenshots (Snipping Tool)
     'Microsoft.PowerToys'              # window management and utilities
     'amir1376.ABDownloadManager'       # downloads
@@ -60,6 +60,6 @@ foreach ($id in $apps) {
     }
 }
 
-Write-Host "`nDone. Not in winget: FXCalc (calculator/converter) - grab the exe:" -ForegroundColor Green
+Write-Host "`nDone. Not in winget: FXCalc (calculator/converter) - download the exe:" -ForegroundColor Green
 Write-Host "  https://github.com/El3ubid/fxcalc/releases/latest"
 Write-Host "Then run .\tweaks.ps1 for the settings flips."

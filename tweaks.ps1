@@ -45,7 +45,7 @@ if ($isWin11) {
         -Label 'End Task on taskbar right-click'
 }
 
-# 4. No ads: advertising ID, tailored experiences, suggestions
+# 4. Advertising, suggestions and tips
 Set-Tweak 'HKCU:\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo' 'Enabled' 0 `
     -Label 'Disable advertising ID'
 Set-Tweak 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Privacy' 'TailoredExperiencesWithDiagnosticDataEnabled' 0 `
@@ -57,7 +57,7 @@ Set-Tweak 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManage
 Set-Tweak 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager' 'SubscribedContent-353696Enabled' 0 `
     -Label 'Disable tips & tricks'
 
-# 5. No Widgets/news feed, no search highlights (Bing)
+# 5. Widgets button and search highlights
 Set-Tweak 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'TaskbarDa' 0 `
     -Label 'Hide Widgets button'
 Set-Tweak 'HKCU:\Software\Microsoft\Windows\CurrentVersion\SearchSettings' 'IsDynamicSearchBoxEnabled' 0 `
