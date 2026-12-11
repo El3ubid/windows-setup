@@ -4,7 +4,7 @@ Apps I use in place of the Windows defaults, with scripts to install them and ch
 
 ## Install Windows first
 
-Making a bootable Windows USB with Rufus: _(guide link to be added)_
+Making a bootable Windows USB with Rufus: [Wispy Docs Windows guide](https://wispydocs.pages.dev/windows/) — editions, clean installation and Rufus options.
 
 **Quick start** (fresh Windows):
 
