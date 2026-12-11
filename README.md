@@ -29,6 +29,7 @@ winget install --exact --id OBSProject.OBSStudio
 winget install --exact --id Parsec.Parsec
 winget install --exact --id RamenSoftware.Windhawk
 winget install --exact --id AntibodySoftware.WizTree
+# Arke: download from https://github.com/Koimsurai/Arke
 # Atomic Chat: install from https://atomic.chat
 # FXCalc is not on winget: download the exe from https://github.com/El3ubid/fxcalc
 ```
@@ -44,6 +45,7 @@ If the first line asks you to agree to winget's source terms, type `Y` and press
 | Edge | [**Brave**](https://brave.com) | Blocks tracking and ads by default. No Microsoft account needed. |
 | Windows PowerShell 5.1 | [**PowerShell 7**](https://github.com/PowerShell/PowerShell) | The current version. Installs side by side; 5.1 stays for older scripts. |
 | Notepad | [**Notepad++**](https://notepad-plus-plus.org) for text, [**Antigravity**](https://antigravity.google) for code | Syntax highlighting and encoding detection. |
+| Explorer | [**Arke**](https://github.com/Koimsurai/Arke) | Rust and GPUI file explorer, made to open folders fast. |
 | Explorer ZIP folders | [**NanaZip**](https://github.com/M2Team/NanaZip) | Brings 7-Zip into the modern right-click menu. |
 | Photos | [**ImageGlass**](https://imageglass.org) | Opens RAW, HEIC, AVIF and WebP, with no account or cloud sync. |
 | Media Player / Films & TV | [**mpv**](https://mpv.io) | Small, keyboard-driven player with no GUI. |
