@@ -35,6 +35,8 @@ winget install --exact --id AntibodySoftware.WizTree
 
 Requires [winget](https://learn.microsoft.com/windows/package-manager/winget/) (built into Windows 11; on Windows 10 install "App Installer" from the Microsoft Store).
 
+If the first line asks you to agree to winget's source terms, type `Y` and press Enter. Later, `winget upgrade --all` updates everything installed by winget.
+
 ## Replace the defaults
 
 | Windows default | Replace with | Why |
@@ -79,6 +81,10 @@ winget install --exact --id yorukot.superfile
 | [**Bun**](https://bun.sh) | JavaScript runtime and package manager. |
 | [**OpenCode**](https://opencode.ai) | AI coding agent that runs in the terminal. |
 | [**superfile**](https://github.com/yorukot/superfile) | File manager for the terminal. |
+
+## Make them your defaults
+
+Installing an app does not make it the Windows default. In **Settings → Apps → Default apps**, search for the app and assign what it should open — for example Brave for web links (it has a Set default button), ImageGlass for photos, mpv for videos, and Notepad++ for text files.
 
 ## Settings to change
 
