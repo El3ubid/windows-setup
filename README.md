@@ -19,6 +19,7 @@ winget install --exact --id Google.Antigravity
 winget install --exact --id M2Team.NanaZip
 winget install --exact --id DuongDieuPhap.ImageGlass
 winget install --exact --id shinchiro.mpv
+winget install --exact --id Stremio.Stremio.Beta
 winget install --exact --id Flow-Launcher.Flow-Launcher
 winget install --exact --id amir1376.ABDownloadManager
 winget install --exact --id LocalSend.LocalSend
@@ -32,6 +33,7 @@ winget install --exact --id Parsec.Parsec
 winget install --exact --id RamenSoftware.Windhawk
 winget install --exact --id AntibodySoftware.WizTree
 # Arke: download from https://github.com/Koimsurai/Arke
+# Punktfunk: install the host/client from https://punktfunk.unom.io
 # Atomic Chat: install from https://atomic.chat
 # FXCalc is not on winget: download the exe from https://github.com/El3ubid/fxcalc
 ```
@@ -52,6 +54,7 @@ If the first line asks you to agree to winget's source terms, type `Y` and press
 | Explorer ZIP folders | [**NanaZip**](https://github.com/M2Team/NanaZip) | Brings 7-Zip into the modern right-click menu. |
 | Photos | [**ImageGlass**](https://imageglass.org) | Opens RAW, HEIC, AVIF and WebP, with no account or cloud sync. |
 | Media Player / Films & TV | [**mpv**](https://mpv.io) | Small, keyboard-driven player with no GUI. |
+| Streaming movies and shows | [**Stremio**](https://www.stremio.com) | One library for movies and shows from your sources, on desktop and TV. |
 | Windows Calculator | [**FXCalc**](https://github.com/El3ubid/fxcalc) | Offline calculator and currency converter, 165 currencies bundled. My project; portable exe, not on winget yet. |
 | Windows Search | [**Flow Launcher**](https://github.com/Flow-Launcher/Flow.Launcher) | Launcher for apps, commands and files. |
 | Copilot app | [**Atomic Chat**](https://atomic.chat) | Chat with local AI models on your own PC, with no cloud account. |
@@ -62,7 +65,7 @@ If the first line asks you to agree to winget's source terms, type `Y` and press
 | Task Manager | [**Argus**](https://github.com/Ray-lea/Argus) | Processes, performance, services and startup apps in one window, resident in the system tray. |
 | Clipchamp | [**LosslessCut**](https://losslesscut.com) | Trims video without re-encoding. |
 | Game Bar recorder | [**OBS Studio**](https://obsproject.com) | Recording and streaming controls that Game Bar does not have. |
-| Remote Desktop | [**Parsec**](https://parsec.app) | Remote access and game streaming from another PC or a phone. |
+| Remote Desktop | [**Parsec**](https://parsec.app) — alt: [**Punktfunk**](https://punktfunk.unom.io) | Remote access and game streaming from another PC or a phone. Punktfunk gives each connected screen its own virtual display, for couch or TV play. |
 | Explorer tweaks | [**Windhawk**](https://windhawk.net) | Small mods for the taskbar, Explorer and start menu. Each mod can be turned off. |
 | Storage settings | [**WizTree**](https://diskanalyzer.com) | Shows which folders use disk space, read from NTFS metadata. |
 
