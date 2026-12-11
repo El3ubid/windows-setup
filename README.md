@@ -80,24 +80,24 @@ winget install --exact --id yorukot.superfile
 | [**OpenCode**](https://opencode.ai) | AI coding agent that runs in the terminal. |
 | [**superfile**](https://github.com/yorukot/superfile) | File manager for the terminal. |
 
-## Settings to flip
+## Settings to change
 
-Change these after installing the apps:
+Do these after installing the apps:
 
-1. **Show file extensions** in Explorer (View → Show → File name extensions)
-2. **Classic right-click menu** on Windows 11 (Registry Editor: create an empty `InprocServer32` key under `HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}`)
-3. **End Task** in the taskbar right-click menu on Windows 11 (Settings → System → For developers → End task)
-4. **Advertising and suggestions off**: advertising ID, tailored experiences, start-menu and lock-screen suggestions, tips
-5. **Widgets and search highlights off**: hides the Widgets button and turns off Bing highlights in Search
+1. **Show file extensions** — in File Explorer: View → Show → File name extensions.
+2. **Classic right-click menu** (Windows 11) — open Registry Editor, go to `HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}`, create a new key inside it named `InprocServer32` (leave it empty), then restart Explorer or sign out and back in.
+3. **End Task on the taskbar** (Windows 11) — Settings → System → For developers → End task.
+4. **Ads and suggestions off** — in Settings → Privacy & security and Settings → Personalization, turn off the advertising ID, tailored experiences, Start and lock-screen suggestions, and tips. (Use the search box at the top of Settings if a name is hard to find.)
+5. **Widgets and search highlights off** — Widgets: Settings → Personalization → Taskbar. Search highlights: Settings → Privacy & security → Search permissions.
 
-Each one can be changed back in Settings or Registry Editor.
+You can turn any of these back on in the same place.
 
 ## Notes
 
-- This list comes from my Windows 11 PC (Ryzen, NVIDIA), checked against a Bulk Crap Uninstaller export on 2026-12-11. It is a guide, not a script: install only the rows you want.
-- Apps install through winget and uninstall from Settings or Bulk Crap Uninstaller.
-- FXCalc is my own project. Windhawk mods are third-party scripts; read a mod before enabling it.
+- This is my personal Windows 11 setup. Pick only the apps you want — you do not need all of them.
+- Apps install with winget (commands above) and uninstall from Settings or Bulk Crap Uninstaller.
+- FXCalc is my own app. Windhawk mods are made by other people, so read what a mod does before turning it on.
 
 ## License
 
-MIT. See `LICENSE`.
+Released under the MIT License. See the `LICENSE` file.
