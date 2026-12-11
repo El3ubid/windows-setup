@@ -13,6 +13,7 @@ In PowerShell, run the lines for the apps you want:
 ```powershell
 winget install --exact --id Brave.Brave
 winget install --exact --id Microsoft.PowerShell
+winget install --exact --id Kuddev.Pebrel
 winget install --exact --id Notepad++.Notepad++
 winget install --exact --id Google.Antigravity
 winget install --exact --id M2Team.NanaZip
@@ -45,6 +46,7 @@ If the first line asks you to agree to winget's source terms, type `Y` and press
 |---|---|---|
 | Edge | [**Brave**](https://brave.com) | Blocks tracking and ads by default. No Microsoft account needed. |
 | Windows PowerShell 5.1 | [**PowerShell 7**](https://github.com/PowerShell/PowerShell) | The current version. Installs side by side; 5.1 stays for older scripts. |
+| Windows Terminal / Console | [**Pebrel**](https://github.com/Kuddev/pebrel) | Terminal with sessions that stay alive after the window closes, and a sidebar for AI tools like OpenCode. |
 | Notepad | [**Notepad++**](https://notepad-plus-plus.org) for text, [**Antigravity**](https://antigravity.google) for code | Syntax highlighting and encoding detection. |
 | Explorer | [**Arke**](https://github.com/Koimsurai/Arke) | Rust and GPUI file explorer, made to open folders fast. |
 | Explorer ZIP folders | [**NanaZip**](https://github.com/M2Team/NanaZip) | Brings 7-Zip into the modern right-click menu. |
