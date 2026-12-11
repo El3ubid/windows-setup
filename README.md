@@ -29,6 +29,7 @@ winget install --exact --id OBSProject.OBSStudio
 winget install --exact --id Parsec.Parsec
 winget install --exact --id RamenSoftware.Windhawk
 winget install --exact --id AntibodySoftware.WizTree
+# Atomic Chat: install from https://atomic.chat
 # FXCalc is not on winget: download the exe from https://github.com/El3ubid/fxcalc
 ```
 
@@ -46,6 +47,7 @@ Requires [winget](https://learn.microsoft.com/windows/package-manager/winget/) (
 | Media Player / Films & TV | [**mpv**](https://mpv.io) | Small, keyboard-driven player with no GUI. |
 | Windows Calculator | [**FXCalc**](https://github.com/El3ubid/fxcalc) | Offline calculator and currency converter, 165 currencies bundled. My project; portable exe, not on winget yet. |
 | Windows Search | [**Flow Launcher**](https://github.com/Flow-Launcher/Flow.Launcher) | Launcher for apps, commands and files. |
+| Copilot app | [**Atomic Chat**](https://atomic.chat) | Chat with local AI models on your own PC, with no cloud account. |
 | Browser downloads | [**AB Download Manager**](https://github.com/amir1376/ABDownloadManager) | Resumable downloads with queues and speed limits. |
 | Nearby Share | [**LocalSend**](https://localsend.org) | Sends files between Windows, Android, iOS, Linux and macOS over the local network. |
 | OneDrive | [**Nextcloud**](https://nextcloud.com) | Syncs files to your own Nextcloud server, or a hosted one. |
@@ -82,9 +84,9 @@ winget install --exact --id yorukot.superfile
 
 Change these after installing the apps:
 
-1. **Show file extensions** in Explorer
-2. **Classic right-click menu** on Windows 11
-3. **End Task** in the taskbar right-click menu on Windows 11
+1. **Show file extensions** in Explorer (View → Show → File name extensions)
+2. **Classic right-click menu** on Windows 11 (Registry Editor: create an empty `InprocServer32` key under `HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}`)
+3. **End Task** in the taskbar right-click menu on Windows 11 (Settings → System → For developers → End task)
 4. **Advertising and suggestions off**: advertising ID, tailored experiences, start-menu and lock-screen suggestions, tips
 5. **Widgets and search highlights off**: hides the Widgets button and turns off Bing highlights in Search
 
