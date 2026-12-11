@@ -2,17 +2,14 @@
 .SYNOPSIS
   Installs the replacement stack from README.md via winget.
 .PARAMETER DevTools
-  Also install the optional developer tools (Git, GitHub CLI, Rustup, superfile).
-.PARAMETER Extras
-  Also install the optional extras from README.md (WizTree, Ditto, Proton Pass,
-  Autoruns, qBittorrent, LibreOffice, calibre, Krita).
+  Also install the optional developer tools (Git, GitHub CLI, Rustup, Bun,
+  OpenCode, superfile).
 .EXAMPLE
   .\install.ps1
   .\install.ps1 -DevTools
-  .\install.ps1 -Extras
 #>
 [CmdletBinding()]
-param([switch]$DevTools, [switch]$Extras)
+param([switch]$DevTools)
 
 $ErrorActionPreference = 'Stop'
 
@@ -24,53 +21,35 @@ if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
 # Core replacements for Windows defaults (see README.md)
 $core = @(
     'Brave.Brave'                      # browser (Edge)
-    'Mozilla.Thunderbird'              # mail and calendar
-    'Microsoft.WindowsTerminal'        # terminal
     'Microsoft.PowerShell'             # PowerShell 7 (replaces 5.1)
     'Notepad++.Notepad++'              # text editor (Notepad)
-    'Microsoft.VisualStudioCode'       # code editor
-    'FilesCommunity.Files'             # file manager (Explorer)
+    'Google.Antigravity'               # code editor
     'M2Team.NanaZip'                   # archives (Explorer ZIP)
-    '7zip.7zip'                        # archives (any format)
     'DuongDieuPhap.ImageGlass'         # image viewer (Photos)
-    'dotPDN.PaintDotNet'               # image editor (Paint)
     'shinchiro.mpv'                    # video player (Media Player)
-    'VideoLAN.VLC'                     # video player alt (GUI)
-    'Audacity.Audacity'                # audio recorder/editor (Voice Recorder)
-    'SumatraPDF.SumatraPDF'            # PDF viewer (Edge)
     'Flow-Launcher.Flow-Launcher'      # launcher (Windows Search)
-    'voidtools.Everything'             # filename search
-    'ShareX.ShareX'                    # screenshots (Snipping Tool)
-    'Microsoft.PowerToys'              # window management and utilities
     'amir1376.ABDownloadManager'       # downloads
     'LocalSend.LocalSend'              # file sharing (Nearby Share)
+    'Nextcloud.NextcloudDesktop'       # cloud sync (OneDrive)
     'Klocman.BulkCrapUninstaller'      # bulk uninstaller
     'Devolutions.UniGetUI'             # app updater GUI
-    'WinsiderSS.SystemInformer'        # Task Manager replacement
     'ch.LosslessCut'                   # video trimming (Clipchamp)
     'OBSProject.OBSStudio'             # recording/streaming (Game Bar)
+    'Parsec.Parsec'                    # remote access (Remote Desktop)
     'RamenSoftware.Windhawk'           # Explorer/taskbar mods
+    'AntibodySoftware.WizTree'         # disk space usage (Storage settings)
 )
 
 $devToolIds = @(
     'Git.Git'
     'GitHub.cli'
     'Rustlang.Rustup'
+    'Oven-sh.Bun'
+    'Anomaly.OpenCode'
     'yorukot.superfile'
 )
 
-$extraIds = @(
-    'AntibodySoftware.WizTree'
-    'Ditto.Ditto'
-    'Proton.ProtonPass'
-    'Microsoft.Sysinternals.Autoruns'
-    'qBittorrent.qBittorrent'
-    'TheDocumentFoundation.LibreOffice'
-    'calibre.calibre'
-    'KDE.Krita'
-)
-
-$apps = $core + $(if ($DevTools) { $devToolIds }) + $(if ($Extras) { $extraIds })
+$apps = $core + $(if ($DevTools) { $devToolIds })
 
 foreach ($id in $apps) {
     Write-Host "Installing $id ..." -ForegroundColor Cyan
