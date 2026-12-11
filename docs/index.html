@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfect Windows Setup — a one-page guide</title>
+<meta name="description" content="The apps I use in place of the Windows defaults, and the settings I change after installing them.">
+<script>
+  // Apply the saved theme before paint to avoid a flash.
+  (function () {
+    document.documentElement.classList.add("js");
+    try {
+      var saved = localStorage.getItem("pws-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f7f8fb;
+    --bg-soft: #ffffff;
+    --bg-sunken: #eef1f7;
+    --text: #161a22;
+    --text-soft: #4c5566;
+    --text-faint: #6d7688;
+    --line: #e0e5ee;
+    --line-strong: #c9d1e0;
+    --accent: #2b5cff;
+    --accent-hover: #1f47d6;
+    --accent-soft: rgba(43, 92, 255, 0.1);
+    --code-bg: #0f1524;
+    --code-text: #dbe4f5;
+    --code-dim: #7d8bab;
+    --ok: #0f8a5f;
+    --shadow: 0 1px 2px rgba(17, 24, 39, 0.06), 0 12px 32px rgba(17, 24, 39, 0.07);
+    --radius: 14px;
+    --wide: 1080px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0b0e15;
+    --bg-soft: #11151f;
+    --bg-sunken: #0e121b;
+    --text: #edf1f8;
+    --text-soft: #b3bccd;
+    --text-faint: #8b94a7;
+    --line: #232a38;
+    --line-strong: #333d51;
+    --accent: #7c9cff;
+    --accent-hover: #9cb3ff;
+    --accent-soft: rgba(124, 156, 255, 0.14);
+    --code-bg: #080b12;
+    --code-text: #d8e1f2;
+    --code-dim: #6f7c96;
+    --ok: #43c08a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: var(--accent-hover); }
+
+  .wrap { width: 100%; max-width: var(--wide); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow .25s ease, background .25s ease;
+  }
+  .site-header.is-scrolled {
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+  }
+  html[data-theme="dark"] .site-header.is-scrolled {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+  .brand:hover { color: var(--text); }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: #fff;
+    flex: 0 0 auto;
+  }
+  .brand-mark svg { width: 15px; height: 15px; display: block; }
+
+  .site-nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .site-nav a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .site-nav a:hover { color: var(--text); background: var(--bg-sunken); }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    margin-left: 8px;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--line-strong); }
+  .icon-btn:focus-visible,
+  a:focus-visible,
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .icon-btn svg { width: 18px; height: 18px; display: block; transition: transform .35s cubic-bezier(.2, .7, .3, 1); }
+  .icon-btn.is-spinning svg { animation: spin .45s ease-in-out; }
+  @keyframes spin {
+    from { transform: rotate(0) scale(.8); }
+    to { transform: rotate(360deg) scale(1); }
+  }
+
+  /* Show the icon of the theme you would switch to. */
+  .icon-btn svg.theme-sun { display: none; }
+  html[data-theme="dark"] .icon-btn svg.theme-sun { display: block; }
+  html[data-theme="dark"] .icon-btn svg.theme-moon { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(900px 420px at 78% -12%, var(--accent-soft), transparent 62%),
+      radial-gradient(700px 380px at 8% 118%, var(--accent-soft), transparent 60%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 130%;
+    background: radial-gradient(520px 300px at 70% 20%, var(--accent-soft), transparent 70%);
+    pointer-events: none;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  .hero > .wrap { position: relative; }
+  .hero-inner { padding-top: clamp(48px, 9vw, 96px); padding-bottom: clamp(48px, 8vw, 88px); }
+
+  @keyframes drift {
+    from { transform: translate3d(-4%, 0, 0) scale(1); }
+    to { transform: translate3d(4%, 2%, 0) scale(1.06); }
+  }
+
+  /* Hero entrance */
+  .js .hero-inner > * { animation: rise .7s cubic-bezier(.2, .7, .3, 1) both; }
+  .js .hero-inner > :nth-child(1) { animation-delay: .05s; }
+  .js .hero-inner > :nth-child(2) { animation-delay: .13s; }
+  .js .hero-inner > :nth-child(3) { animation-delay: .21s; }
+  .js .hero-inner > :nth-child(4) { animation-delay: .29s; }
+  .js .hero-inner > :nth-child(5) { animation-delay: .37s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .eyebrow .dot { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+    50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 6%, transparent); }
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2.3rem, 6.4vw, 4.1rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 760;
+    max-width: 17ch;
+  }
+  .lede {
+    margin: 0;
+    max-width: 60ch;
+    font-size: clamp(1rem, 1.6vw, 1.18rem);
+    color: var(--text-soft);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, transform .15s;
+  }
+  .btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); color: #fff; transform: translateY(-1px); }
+  .btn-ghost {
+    background: var(--bg-soft);
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  html[data-theme="dark"] .btn-primary { color: #0b0e15; }
+  html[data-theme="dark"] .btn-primary:hover { color: #0b0e15; }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 30px;
+    color: var(--text-faint);
+    font-size: 13.5px;
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-meta svg { width: 15px; height: 15px; opacity: .8; }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(48px, 7vw, 80px) 0; scroll-margin-top: 76px; }
+
+  /* Scroll reveal. Only on when JS runs, so content never stays hidden. */
+  .js .section-head,
+  .js .code-card,
+  .js .table-card,
+  .js .hint,
+  .js .panel,
+  .js .tool,
+  .js tbody tr {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .55s cubic-bezier(.2, .7, .3, 1), transform .55s cubic-bezier(.2, .7, .3, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .section-head.is-in,
+  .js .code-card.is-in,
+  .js .table-card.is-in,
+  .js .hint.is-in,
+  .js .panel.is-in,
+  .js .tool.is-in,
+  .js tbody tr.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .section-head,
+    .js .code-card,
+    .js .table-card,
+    .js .hint,
+    .js .panel,
+    .js .tool,
+    .js tbody tr { opacity: 1; transform: none; }
+  }
+  section + section { border-top: 1px solid var(--line); }
+
+  .section-head { margin-bottom: 30px; max-width: 66ch; }
+  .section-kicker {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+    font-weight: 700;
+  }
+  .section-head p { margin: 0; color: var(--text-soft); font-size: 15.5px; }
+
+  /* ---------- Code card ---------- */
+  .code-card {
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--code-bg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px 10px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .code-title {
+    color: var(--code-dim);
+    font: 500 12.5px/1 ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+    letter-spacing: 0.02em;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .copy-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #dbe4f5;
+    font: 550 12.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+    flex: 0 0 auto;
+  }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
+  .copy-btn svg { width: 14px; height: 14px; display: block; }
+  .copy-btn[data-copied="true"] { color: #7ff0bd; border-color: rgba(127, 240, 189, 0.5); }
+  .copy-btn[data-copied="true"] .copy-icon { display: none; }
+  .copy-btn .copy-check { display: none; }
+  .copy-btn[data-copied="true"] .copy-check { display: block; animation: pop .35s cubic-bezier(.2, .7, .3, 1); }
+  @keyframes pop {
+    0% { transform: scale(.5); opacity: 0; }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  pre {
+    margin: 0;
+    padding: 18px 20px 22px;
+    overflow-x: auto;
+    color: var(--code-text);
+    font: 400 13.5px/1.85 ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+    tab-size: 2;
+  }
+  pre code { font: inherit; }
+  .tok-cmd { color: #8fb4ff; }
+  .tok-arg { color: #c6d4ee; }
+  .tok-id { color: #e8d9a8; }
+  .tok-comment { color: var(--code-dim); font-style: italic; }
+
+  .hint {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    font-size: 14.5px;
+  }
+  .hint svg { width: 17px; height: 17px; margin-top: 2px; flex: 0 0 auto; color: var(--accent); }
+  .hint p { margin: 0; }
+  .hint code, .inline-code {
+    font: 500 0.9em/1.4 ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+    background: var(--bg-sunken);
+    border: 1px solid var(--line);
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  /* ---------- Tables ---------- */
+  .table-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    background: var(--bg-sunken);
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 14.8px;
+    color: var(--text-soft);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: color-mix(in srgb, var(--accent) 3.5%, transparent); }
+  td.default-app { color: var(--text-faint); white-space: nowrap; font-weight: 500; }
+  td.replace { color: var(--text); }
+  td.replace a { font-weight: 650; text-decoration: none; }
+  td.replace a:hover { text-decoration: underline; }
+  td.why { min-width: 24ch; }
+  .alt, .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    vertical-align: 1px;
+    margin-left: 2px;
+    white-space: nowrap;
+  }
+
+  /* ---------- Steps ---------- */
+  .grid-2 {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    padding: clamp(20px, 3vw, 28px);
+    box-shadow: var(--shadow);
+  }
+  .panel h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .panel > p { margin: 0 0 18px; color: var(--text-soft); font-size: 14.5px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .steps li {
+    position: relative;
+    counter-increment: step;
+    padding: 0 0 20px 44px;
+    color: var(--text-soft);
+    font-size: 14.8px;
+  }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+  .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 13.5px;
+    top: 32px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+  .steps strong { color: var(--text); font-weight: 650; }
+  .kv {
+    display: block;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: var(--bg-sunken);
+    border: 1px solid var(--line);
+    font: 500 12.5px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Tool grid ---------- */
+  .tool-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    margin-top: 26px;
+  }
+  .tool {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    padding: 16px 17px;
+    transition: border-color .15s, transform .15s;
+  }
+  .tool:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+  .tool a { font-weight: 650; text-decoration: none; font-size: 15px; }
+  .tool a:hover { text-decoration: underline; }
+  .tool p { margin: 5px 0 0; color: var(--text-soft); font-size: 13.8px; line-height: 1.5; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { border-top: 1px solid var(--line); background: var(--bg-soft); }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0 38px;
+    color: var(--text-faint);
+    font-size: 13.5px;
+  }
+  .footer-inner p { margin: 0; max-width: 62ch; }
+
+  @media (max-width: 900px) {
+    .site-nav a { padding: 7px 8px; font-size: 13.5px; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    .site-nav .nav-link { display: none; }
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+
+    /* Tables become stacked cards. */
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tbody tr {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody tr:last-child { border-bottom: 0; }
+    tbody td {
+      border: 0;
+      padding: 0;
+      font-size: 14.5px;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 1px;
+    }
+    tbody td + td { margin-top: 10px; }
+    td.default-app { white-space: normal; }
+    td.replace { font-size: 16px; }
+    td.why { min-width: 0; }
+    .hero-actions .btn { flex: 1 1 190px; }
+    pre {
+      font-size: 12.5px;
+      padding: 16px 16px 20px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .code-title { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
+      Perfect Windows Setup
+    </a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a class="nav-link" href="#install">Install</a>
+      <a class="nav-link" href="#replacements">Replacements</a>
+      <a class="nav-link" href="#defaults">Defaults</a>
+      <a class="nav-link" href="#settings">Settings</a>
+      <a class="nav-link" href="#devtools">Dev tools</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Windows 11 · personal setup</span>
+      <h1>Perfect Windows Setup</h1>
+      <p class="lede">The apps I use in place of the Windows defaults, and the settings I change after installing them. Pick only what you need — you do not need all of it.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://wispydocs.pages.dev/windows/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 5.5v13"/><path d="M9 7h7M9 11h7"/></svg>
+          Windows install guide
+        </a>
+        <a class="btn btn-ghost" href="#install">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 8l3 3 3-3M12 11v6"/></svg>
+          Get the commands
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3.5v5.2c0 5-3.4 8.4-8 9.3-4.6-.9-8-4.3-8-9.3V6.5z"/><path d="M9 12.2l2.1 2.1L15.5 10"/></svg>
+          Installed with winget
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Windows 11; Windows 10 works too
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5"/></svg>
+          Open source where possible
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install -->
+  <section id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">Step 1</span>
+        <h2>Install the apps</h2>
+        <p>Open PowerShell and run the lines for the apps you want. The comments at the end are apps you install by hand. If winget asks you to agree to its source terms the first time, type <code class="inline-code">Y</code> and press Enter.</p>
+      </div>
+
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-title">PowerShell</span>
+          <button class="copy-btn" id="copyInstall" type="button" data-copied="false">
+            <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            <svg class="copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>
+            <span id="copyInstallLabel">Copy</span>
+          </button>
+        </div>
+<pre id="installCommands"><code><span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Brave.Brave</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Microsoft.PowerShell</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Kuddev.Pebrel</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Notepad++.Notepad++</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Google.Antigravity</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">M2Team.NanaZip</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">DuongDieuPhap.ImageGlass</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">shinchiro.mpv</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Stremio.Stremio.Beta</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Flow-Launcher.Flow-Launcher</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">amir1376.ABDownloadManager</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">LocalSend.LocalSend</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Nextcloud.NextcloudDesktop</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Klocman.BulkCrapUninstaller</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Devolutions.UniGetUI</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Ray-lea.Argus</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">ch.LosslessCut</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">OBSProject.OBSStudio</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Parsec.Parsec</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">RamenSoftware.Windhawk</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">AntibodySoftware.WizTree</span>
+<span class="tok-comment"># Arke: download from https://github.com/Koimsurai/Arke</span>
+<span class="tok-comment"># Punktfunk: install the host/client from https://punktfunk.unom.io</span>
+<span class="tok-comment"># Atomic Chat: install from https://atomic.chat</span>
+<span class="tok-comment"># FXCalc is not on winget: download the exe from https://github.com/El3ubid/fxcalc</span></code></pre>
+      </div>
+
+      <div class="hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg>
+        <p>Need winget? It is built into Windows 11. On Windows 10, install “App Installer” from the Microsoft Store. Later, <code>winget upgrade --all</code> updates everything that winget installed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Replacements -->
+  <section id="replacements">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">Step 2</span>
+        <h2>Replace the defaults</h2>
+        <p>Every row pairs a Windows default with the app that does the job better, and why. Names link to the source page of each app.</p>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr><th scope="col">Windows default</th><th scope="col">Replace with</th><th scope="col">Why</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="default-app" data-label="Windows default">Edge</td>
+              <td class="replace" data-label="Replace with"><a href="https://brave.com" target="_blank" rel="noopener noreferrer">Brave</a></td>
+              <td class="why" data-label="Why">Blocks tracking and ads by default. No Microsoft account needed.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Windows PowerShell 5.1</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/PowerShell/PowerShell" target="_blank" rel="noopener noreferrer">PowerShell 7</a></td>
+              <td class="why" data-label="Why">The current version. Installs side by side; 5.1 stays for older scripts.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Windows Terminal / Console</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/Kuddev/pebrel" target="_blank" rel="noopener noreferrer">Pebrel</a></td>
+              <td class="why" data-label="Why">Terminal with sessions that stay alive after the window closes, and a sidebar for AI tools like OpenCode.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Notepad</td>
+              <td class="replace" data-label="Replace with"><a href="https://notepad-plus-plus.org" target="_blank" rel="noopener noreferrer">Notepad++</a> for text, <a href="https://antigravity.google" target="_blank" rel="noopener noreferrer">Antigravity</a> for code</td>
+              <td class="why" data-label="Why">Syntax highlighting and encoding detection.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Explorer</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/Koimsurai/Arke" target="_blank" rel="noopener noreferrer">Arke</a></td>
+              <td class="why" data-label="Why">Rust and GPUI file explorer, made to open folders fast.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Explorer ZIP folders</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/M2Team/NanaZip" target="_blank" rel="noopener noreferrer">NanaZip</a></td>
+              <td class="why" data-label="Why">Brings 7-Zip into the modern right-click menu.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Photos</td>
+              <td class="replace" data-label="Replace with"><a href="https://imageglass.org" target="_blank" rel="noopener noreferrer">ImageGlass</a></td>
+              <td class="why" data-label="Why">Opens RAW, HEIC, AVIF and WebP, with no account or cloud sync.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Media Player / Films &amp; TV</td>
+              <td class="replace" data-label="Replace with"><a href="https://mpv.io" target="_blank" rel="noopener noreferrer">mpv</a></td>
+              <td class="why" data-label="Why">Small, keyboard-driven player with no GUI.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Streaming movies and shows</td>
+              <td class="replace" data-label="Replace with"><a href="https://www.stremio.com" target="_blank" rel="noopener noreferrer">Stremio</a></td>
+              <td class="why" data-label="Why">One library for movies and shows from your sources, on desktop and TV.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Windows Calculator</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/El3ubid/fxcalc" target="_blank" rel="noopener noreferrer">FXCalc</a></td>
+              <td class="why" data-label="Why">Offline calculator and currency converter, 165 currencies bundled. My project; portable exe, not on winget yet.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Windows Search</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/Flow-Launcher/Flow.Launcher" target="_blank" rel="noopener noreferrer">Flow Launcher</a></td>
+              <td class="why" data-label="Why">Launcher for apps, commands and files.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Copilot app</td>
+              <td class="replace" data-label="Replace with"><a href="https://atomic.chat" target="_blank" rel="noopener noreferrer">Atomic Chat</a></td>
+              <td class="why" data-label="Why">Chat with local AI models on your own PC, with no cloud account.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Browser downloads</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/amir1376/ABDownloadManager" target="_blank" rel="noopener noreferrer">AB Download Manager</a></td>
+              <td class="why" data-label="Why">Resumable downloads with queues and speed limits.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Nearby Share</td>
+              <td class="replace" data-label="Replace with"><a href="https://localsend.org" target="_blank" rel="noopener noreferrer">LocalSend</a></td>
+              <td class="why" data-label="Why">Sends files between Windows, Android, iOS, Linux and macOS over the local network.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">OneDrive</td>
+              <td class="replace" data-label="Replace with"><a href="https://nextcloud.com" target="_blank" rel="noopener noreferrer">Nextcloud</a></td>
+              <td class="why" data-label="Why">Syncs files to your own Nextcloud server, or a hosted one.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Settings → Apps</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller" target="_blank" rel="noopener noreferrer">Bulk Crap Uninstaller</a> + <a href="https://github.com/Devolutions/UniGetUI" target="_blank" rel="noopener noreferrer">UniGetUI</a></td>
+              <td class="why" data-label="Why">Bulk silent uninstall. One window to update apps from winget, Scoop and Chocolatey.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Task Manager</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener noreferrer">Argus</a></td>
+              <td class="why" data-label="Why">Processes, performance, services and startup apps in one window, resident in the system tray.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Clipchamp</td>
+              <td class="replace" data-label="Replace with"><a href="https://losslesscut.com" target="_blank" rel="noopener noreferrer">LosslessCut</a></td>
+              <td class="why" data-label="Why">Trims video without re-encoding.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Game Bar recorder</td>
+              <td class="replace" data-label="Replace with"><a href="https://obsproject.com" target="_blank" rel="noopener noreferrer">OBS Studio</a></td>
+              <td class="why" data-label="Why">Recording and streaming controls that Game Bar does not have.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Remote Desktop</td>
+              <td class="replace" data-label="Replace with"><a href="https://parsec.app" target="_blank" rel="noopener noreferrer">Parsec</a> <span class="alt">alt</span> <a href="https://punktfunk.unom.io" target="_blank" rel="noopener noreferrer">Punktfunk</a></td>
+              <td class="why" data-label="Why">Remote access and game streaming from another PC or a phone. Punktfunk gives each connected screen its own virtual display, for couch or TV play.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Explorer tweaks</td>
+              <td class="replace" data-label="Replace with"><a href="https://windhawk.net" target="_blank" rel="noopener noreferrer">Windhawk</a></td>
+              <td class="why" data-label="Why">Small mods for the taskbar, Explorer and start menu. Each mod can be turned off.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Storage settings</td>
+              <td class="replace" data-label="Replace with"><a href="https://diskanalyzer.com" target="_blank" rel="noopener noreferrer">WizTree</a></td>
+              <td class="why" data-label="Why">Shows which folders use disk space, read from NTFS metadata.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Defaults + Settings -->
+  <section id="defaults">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">Step 3</span>
+        <h2>Make them your defaults</h2>
+        <p>Installing an app does not make it the Windows default. Set that by hand in Settings.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Set the default apps</h3>
+          <p>In <strong>Settings → Apps → Default apps</strong>, search for the app and assign what it should open. Brave has a <em>Set default</em> button that does most of it.</p>
+          <ul class="steps">
+            <li><strong>Brave</strong> for web links.</li>
+            <li><strong>ImageGlass</strong> for photos.</li>
+            <li><strong>mpv</strong> for videos.</li>
+            <li><strong>Notepad++</strong> for text files.</li>
+          </ul>
+        </div>
+
+        <div class="panel" id="settings">
+          <h3>Settings to change</h3>
+          <p>Do these after installing the apps. You can turn any of them back on in the same place.</p>
+          <ul class="steps">
+            <li><strong>Show file extensions</strong> — in File Explorer: View → Show → File name extensions.</li>
+            <li><strong>Classic right-click menu</strong> (Windows 11) — open Registry Editor, go to the key below, create a new key inside it named <span class="inline-code">InprocServer32</span> (leave it empty), then restart Explorer or sign out and back in.
+              <code class="kv">HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}</code>
+            </li>
+            <li><strong>End Task on the taskbar</strong> (Windows 11) — Settings → System → For developers → End task.</li>
+            <li><strong>Ads and suggestions off</strong> — in Settings → Privacy &amp; security and Settings → Personalization, turn off the advertising ID, tailored experiences, Start and lock-screen suggestions, and tips. Use the search box at the top of Settings if a name is hard to find.</li>
+            <li><strong>Widgets and search highlights off</strong> — Widgets: Settings → Personalization → Taskbar. Search highlights: Settings → Privacy &amp; security → Search permissions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dev tools -->
+  <section id="devtools">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">Optional</span>
+        <h2>Developer tools</h2>
+        <p>Same winget pattern. Install only the tools you use.</p>
+      </div>
+
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-title">PowerShell</span>
+        </div>
+<pre><code><span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Git.Git</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">GitHub.cli</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Rustlang.Rustup</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Oven-sh.Bun</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Anomaly.OpenCode</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">yorukot.superfile</span></code></pre>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool">
+          <a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">Git</a>
+          <p>Version control.</p>
+        </div>
+        <div class="tool">
+          <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a>
+          <p>Issues, PRs and releases from the terminal.</p>
+        </div>
+        <div class="tool">
+          <a href="https://rustup.rs" target="_blank" rel="noopener noreferrer">Rustup</a>
+          <p>Rust toolchain manager.</p>
+        </div>
+        <div class="tool">
+          <a href="https://bun.sh" target="_blank" rel="noopener noreferrer">Bun</a>
+          <p>JavaScript runtime and package manager.</p>
+        </div>
+        <div class="tool">
+          <a href="https://opencode.ai" target="_blank" rel="noopener noreferrer">OpenCode</a>
+          <p>AI coding agent that runs in the terminal.</p>
+        </div>
+        <div class="tool">
+          <a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener noreferrer">superfile</a>
+          <p>File manager for the terminal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>This is a personal Windows 11 setup. FXCalc is my own app. Windhawk mods are made by other people, so read what a mod does before you turn it on.</p>
+    <p>Released under the MIT License.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function currentTheme() {
+    return root.dataset.theme || (media && media.matches ? "dark" : "light");
+  }
+
+  function paintTheme() {
+    var theme = currentTheme();
+    root.dataset.theme = theme;
+    toggle.setAttribute("aria-label", "Switch to " + (theme === "dark" ? "light" : "dark") + " theme");
+  }
+
+  function saveTheme(theme) {
+    try { localStorage.setItem("pws-theme", theme); } catch (e) {}
+  }
+
+  toggle.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    saveTheme(next);
+    paintTheme();
+    toggle.classList.remove("is-spinning");
+    // Restart the icon animation on each click.
+    void toggle.offsetWidth;
+    toggle.classList.add("is-spinning");
+  });
+
+  toggle.addEventListener("animationend", function () {
+    toggle.classList.remove("is-spinning");
+  });
+
+  // Follow the system theme only while the user has not chosen one.
+  if (media) {
+    var onSystemChange = function () {
+      var saved = null;
+      try { saved = localStorage.getItem("pws-theme"); } catch (e) {}
+      if (saved !== "light" && saved !== "dark") {
+        root.dataset.theme = media.matches ? "dark" : "light";
+        paintTheme();
+      }
+    };
+    if (media.addEventListener) media.addEventListener("change", onSystemChange);
+    else if (media.addListener) media.addListener(onSystemChange);
+  }
+
+  paintTheme();
+
+  // ---------- Header shadow on scroll ----------
+  var header = document.querySelector(".site-header");
+  var lastScrolled = null;
+  function onScroll() {
+    var isScrolled = window.scrollY > 8;
+    if (isScrolled !== lastScrolled) {
+      header.classList.toggle("is-scrolled", isScrolled);
+      lastScrolled = isScrolled;
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ---------- Scroll reveal ----------
+  var revealItems = document.querySelectorAll(
+    ".section-head, .code-card, .table-card, .hint, .panel, .tool, tbody tr"
+  );
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+
+    Array.prototype.forEach.call(revealItems, function (el) {
+      var siblings = el.parentNode ? el.parentNode.children : [];
+      var index = Array.prototype.indexOf.call(siblings, el);
+      if (el.tagName === "TR" || el.classList.contains("tool")) {
+        el.style.setProperty("--d", Math.min(Math.max(index, 0), 8) * 45 + "ms");
+      }
+      observer.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealItems, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  // Safety: if the observer never fires, reveal anything already on screen.
+  setTimeout(function () {
+    Array.prototype.forEach.call(revealItems, function (el) {
+      if (el.classList.contains("is-in")) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add("is-in");
+      }
+    });
+  }, 1800);
+
+  // ---------- Copy button ----------
+  var copyBtn = document.getElementById("copyInstall");
+  var copyLabel = document.getElementById("copyInstallLabel");
+  var commands = document.getElementById("installCommands");
+  var resetTimer = null;
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function markCopied(ok) {
+    copyBtn.dataset.copied = ok ? "true" : "false";
+    copyLabel.textContent = ok ? "Copied" : "Copy failed";
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () {
+      copyBtn.dataset.copied = "false";
+      copyLabel.textContent = "Copy";
+    }, 2000);
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        resolve(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(function () { finish(true); })
+          .catch(function () { finish(fallbackCopy(text)); });
+        // Some browsers leave the promise pending without a paste prompt.
+        setTimeout(function () {
+          if (!settled) finish(fallbackCopy(text));
+        }, 700);
+      } else {
+        finish(fallbackCopy(text));
+      }
+    });
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text = commands.innerText.replace(/\r/g, "").replace(/\n+$/, "");
+    copyText(text).then(markCopied);
+  });
+})();
+</script>
+</body>
+</html>
