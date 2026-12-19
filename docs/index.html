@@ -724,6 +724,7 @@
           </button>
         </div>
 <pre id="installCommands"><code><span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Brave.Brave</span>
+<span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Proton.ProtonPass</span>
 <span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Microsoft.PowerShell</span>
 <span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Kuddev.Pebrel</span>
 <span class="tok-cmd">winget</span> <span class="tok-arg">install --exact --id</span> <span class="tok-id">Notepad++.Notepad++</span>
@@ -747,7 +748,8 @@
 <span class="tok-comment"># Arke: download from https://github.com/Koimsurai/Arke</span>
 <span class="tok-comment"># Punktfunk: install the host/client from https://punktfunk.unom.io</span>
 <span class="tok-comment"># Atomic Chat: install from https://atomic.chat</span>
-<span class="tok-comment"># FXCalc is not on winget: download the exe from https://github.com/El3ubid/fxcalc</span></code></pre>
+<span class="tok-comment"># FXCalc is not on winget: download the exe from https://github.com/El3ubid/fxcalc</span>
+<span class="tok-comment"># Ardia is not on winget: download from https://ardia.dev (Windows build is still nightly/alpha)</span></code></pre>
       </div>
 
       <div class="hint">
@@ -774,8 +776,8 @@
           <tbody>
             <tr>
               <td class="default-app" data-label="Windows default">Edge</td>
-              <td class="replace" data-label="Replace with"><a href="https://brave.com" target="_blank" rel="noopener noreferrer">Brave</a></td>
-              <td class="why" data-label="Why">Blocks tracking and ads by default. No Microsoft account needed.</td>
+              <td class="replace" data-label="Replace with"><a href="https://brave.com" target="_blank" rel="noopener noreferrer">Brave</a> <span class="alt">alt</span> <a href="https://ardia.dev" target="_blank" rel="noopener noreferrer">Ardia</a></td>
+              <td class="why" data-label="Why">Brave blocks tracking and ads by default, no Microsoft account needed. Ardia has sidebar tabs, split view and workspaces with no account, but its Windows build is still nightly with some broken settings — it runs much better on Linux/macOS.</td>
             </tr>
             <tr>
               <td class="default-app" data-label="Windows default">Windows PowerShell 5.1</td>
@@ -836,6 +838,11 @@
               <td class="default-app" data-label="Windows default">Browser downloads</td>
               <td class="replace" data-label="Replace with"><a href="https://github.com/amir1376/ABDownloadManager" target="_blank" rel="noopener noreferrer">AB Download Manager</a></td>
               <td class="why" data-label="Why">Resumable downloads with queues and speed limits.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Windows default">Browser password autofill</td>
+              <td class="replace" data-label="Replace with"><a href="https://proton.me/pass" target="_blank" rel="noopener noreferrer">Proton Pass</a></td>
+              <td class="why" data-label="Why">Passwords and passkeys in the browser extension and app, with 10 free hide-my-email aliases. Turn the browser's built-in autofill off so the two don't fight.</td>
             </tr>
             <tr>
               <td class="default-app" data-label="Windows default">Nearby Share</td>
@@ -920,6 +927,7 @@
             <li><strong>End Task on the taskbar</strong> (Windows 11) — Settings → System → For developers → End task.</li>
             <li><strong>Ads and suggestions off</strong> — in Settings → Privacy &amp; security and Settings → Personalization, turn off the advertising ID, tailored experiences, Start and lock-screen suggestions, and tips. Use the search box at the top of Settings if a name is hard to find.</li>
             <li><strong>Widgets and search highlights off</strong> — Widgets: Settings → Personalization → Taskbar. Search highlights: Settings → Privacy &amp; security → Search permissions.</li>
+            <li><strong>Fast Startup off</strong> — Control Panel → Power Options → “Choose what the power buttons do” → uncheck “Turn on fast startup”. Prevents driver and dual-boot weirdness from hybrid shutdowns.</li>
           </ul>
         </div>
       </div>
@@ -981,6 +989,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>This is a personal Windows 11 setup. FXCalc is my own app. Windhawk mods are made by other people, so read what a mod does before you turn it on.</p>
+    <p>Linux setup — coming soon.</p>
     <p>Released under the MIT License.</p>
   </div>
 </footer>

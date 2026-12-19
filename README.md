@@ -12,6 +12,7 @@ In PowerShell, run the lines for the apps you want:
 
 ```powershell
 winget install --exact --id Brave.Brave
+winget install --exact --id Proton.ProtonPass
 winget install --exact --id Microsoft.PowerShell
 winget install --exact --id Kuddev.Pebrel
 winget install --exact --id Notepad++.Notepad++
@@ -36,6 +37,7 @@ winget install --exact --id AntibodySoftware.WizTree
 # Punktfunk: install the host/client from https://punktfunk.unom.io
 # Atomic Chat: install from https://atomic.chat
 # FXCalc is not on winget: download the exe from https://github.com/El3ubid/fxcalc
+# Ardia is not on winget: download from https://ardia.dev (Windows build is still nightly/alpha)
 ```
 
 Requires [winget](https://learn.microsoft.com/windows/package-manager/winget/) (built into Windows 11; on Windows 10 install "App Installer" from the Microsoft Store).
@@ -46,7 +48,7 @@ If the first line asks you to agree to winget's source terms, type `Y` and press
 
 | Windows default | Replace with | Why |
 |---|---|---|
-| Edge | [**Brave**](https://brave.com) | Blocks tracking and ads by default. No Microsoft account needed. |
+| Edge | [**Brave**](https://brave.com) — alt: [**Ardia**](https://ardia.dev) | Brave blocks tracking and ads by default, no Microsoft account needed. Ardia has sidebar tabs, split view and workspaces with no account, but its Windows build is still nightly with some broken settings — it runs much better on Linux/macOS. |
 | Windows PowerShell 5.1 | [**PowerShell 7**](https://github.com/PowerShell/PowerShell) | The current version. Installs side by side; 5.1 stays for older scripts. |
 | Windows Terminal / Console | [**Pebrel**](https://github.com/Kuddev/pebrel) | Terminal with sessions that stay alive after the window closes, and a sidebar for AI tools like OpenCode. |
 | Notepad | [**Notepad++**](https://notepad-plus-plus.org) for text, [**Antigravity**](https://antigravity.google) for code | Syntax highlighting and encoding detection. |
@@ -59,6 +61,7 @@ If the first line asks you to agree to winget's source terms, type `Y` and press
 | Windows Search | [**Flow Launcher**](https://github.com/Flow-Launcher/Flow.Launcher) | Launcher for apps, commands and files. |
 | Copilot app | [**Atomic Chat**](https://atomic.chat) | Chat with local AI models on your own PC, with no cloud account. |
 | Browser downloads | [**AB Download Manager**](https://github.com/amir1376/ABDownloadManager) | Resumable downloads with queues and speed limits. |
+| Browser password autofill | [**Proton Pass**](https://proton.me/pass) | Passwords and passkeys in the browser extension and app, with 10 free hide-my-email aliases. Turn the browser's built-in autofill off so the two don't fight. |
 | Nearby Share | [**LocalSend**](https://localsend.org) | Sends files between Windows, Android, iOS, Linux and macOS over the local network. |
 | OneDrive | [**Nextcloud**](https://nextcloud.com) | Syncs files to your own Nextcloud server, or a hosted one. |
 | Settings → Apps | [**Bulk Crap Uninstaller**](https://github.com/Klocman/Bulk-Crap-Uninstaller) + [**UniGetUI**](https://github.com/Devolutions/UniGetUI) | Bulk silent uninstall. One window to update apps from winget, Scoop and Chocolatey. |
@@ -104,6 +107,7 @@ Do these after installing the apps:
 3. **End Task on the taskbar** (Windows 11) — Settings → System → For developers → End task.
 4. **Ads and suggestions off** — in Settings → Privacy & security and Settings → Personalization, turn off the advertising ID, tailored experiences, Start and lock-screen suggestions, and tips. (Use the search box at the top of Settings if a name is hard to find.)
 5. **Widgets and search highlights off** — Widgets: Settings → Personalization → Taskbar. Search highlights: Settings → Privacy & security → Search permissions.
+6. **Fast Startup off** — Control Panel → Power Options → "Choose what the power buttons do" → uncheck "Turn on fast startup". Prevents driver and dual-boot weirdness from hybrid shutdowns.
 
 You can turn any of these back on in the same place.
 
@@ -112,6 +116,10 @@ You can turn any of these back on in the same place.
 - This is my personal Windows 11 setup. Pick only the apps you want — you do not need all of them.
 - Apps install with winget (commands above) and uninstall from Settings or Bulk Crap Uninstaller.
 - FXCalc is my own app. Windhawk mods are made by other people, so read what a mod does before turning it on.
+
+## Linux setup
+
+Coming soon.
 
 ## License
 
