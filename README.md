@@ -34,7 +34,7 @@ winget install --exact --id Parsec.Parsec
 winget install --exact --id RamenSoftware.Windhawk
 winget install --exact --id AntibodySoftware.WizTree
 # Arke: download from https://github.com/Koimsurai/Arke
-# Punktfunk: install the host/client from https://punktfunk.unom.io
+# Punktfunk: install the host/client from https://punktfunk.unom.io/en/
 # Atomic Chat: install from https://atomic.chat
 # FXCalc is not on winget: download the exe from https://github.com/El3ubid/fxcalc
 # Ardia is not on winget: download from https://ardia.dev (Windows build is still nightly/alpha)
@@ -60,15 +60,15 @@ If the first line asks you to agree to winget's source terms, type `Y` and press
 | Windows Calculator | [**FXCalc**](https://github.com/El3ubid/fxcalc) | Offline calculator and currency converter, 165 currencies bundled. My project; portable exe, not on winget yet. |
 | Windows Search | [**Flow Launcher**](https://github.com/Flow-Launcher/Flow.Launcher) | Launcher for apps, commands and files. |
 | Copilot app | [**Atomic Chat**](https://atomic.chat) | Chat with local AI models on your own PC, with no cloud account. |
-| Browser downloads | [**AB Download Manager**](https://github.com/amir1376/ABDownloadManager) | Resumable downloads with queues and speed limits. |
+| Browser downloads | [**AB Download Manager**](https://github.com/amir1376/ab-download-manager) | Resumable downloads with queues and speed limits. |
 | Browser password autofill | [**Proton Pass**](https://proton.me/pass) | Passwords and passkeys in the browser extension and app, with 10 free hide-my-email aliases. Turn the browser's built-in autofill off so the two don't fight. |
 | Nearby Share | [**LocalSend**](https://localsend.org) | Sends files between Windows, Android, iOS, Linux and macOS over the local network. |
 | OneDrive | [**Nextcloud**](https://nextcloud.com) | Syncs files to your own Nextcloud server, or a hosted one. |
-| Settings → Apps | [**Bulk Crap Uninstaller**](https://github.com/Klocman/Bulk-Crap-Uninstaller) + [**UniGetUI**](https://github.com/Devolutions/UniGetUI) | Bulk silent uninstall. One window to update apps from winget, Scoop and Chocolatey. |
+| Settings → Apps | [**Bulk Crap Uninstaller**](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) + [**UniGetUI**](https://github.com/Devolutions/UniGetUI) | Bulk silent uninstall. One window to update apps from winget, Scoop and Chocolatey. |
 | Task Manager | [**Argus**](https://github.com/Ray-lea/Argus) | Processes, performance, services and startup apps in one window, resident in the system tray. |
 | Clipchamp | [**LosslessCut**](https://losslesscut.com) | Trims video without re-encoding. |
 | Game Bar recorder | [**OBS Studio**](https://obsproject.com) | Recording and streaming controls that Game Bar does not have. |
-| Remote Desktop | [**Parsec**](https://parsec.app) — alt: [**Punktfunk**](https://punktfunk.unom.io) | Remote access and game streaming from another PC or a phone. Punktfunk gives each connected screen its own virtual display, for couch or TV play. |
+| Remote Desktop | [**Parsec**](https://parsec.app) — alt: [**Punktfunk**](https://punktfunk.unom.io/en/) | Remote access and game streaming from another PC or a phone. Punktfunk gives each connected screen its own virtual display, for couch or TV play. |
 | Explorer tweaks | [**Windhawk**](https://windhawk.net) | Small mods for the taskbar, Explorer and start menu. Each mod can be turned off. |
 | Storage settings | [**WizTree**](https://diskanalyzer.com) | Shows which folders use disk space, read from NTFS metadata. |
 
@@ -117,9 +117,6 @@ You can turn any of these back on in the same place.
 - Apps install with winget (commands above) and uninstall from Settings or Bulk Crap Uninstaller.
 - FXCalc is my own app. Windhawk mods are made by other people, so read what a mod does before turning it on.
 
-## Linux setup
-
-Coming soon.
 
 ## License
 
