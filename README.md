@@ -82,7 +82,6 @@ winget install --exact --id GitHub.cli
 winget install --exact --id Rustlang.Rustup
 winget install --exact --id Oven-sh.Bun
 winget install --exact --id Anomaly.OpenCode
-winget install --exact --id yorukot.superfile
 ```
 
 | Tool | Why |
@@ -92,7 +91,6 @@ winget install --exact --id yorukot.superfile
 | [**Rustup**](https://rustup.rs) | Rust toolchain manager. |
 | [**Bun**](https://bun.sh) | JavaScript runtime and package manager. |
 | [**OpenCode**](https://opencode.ai) | AI coding agent that runs in the terminal. |
-| [**superfile**](https://github.com/yorukot/superfile) | File manager for the terminal. |
 
 ## Make them your defaults
 
