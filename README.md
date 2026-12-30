@@ -115,6 +115,12 @@ You can turn any of these back on in the same place.
 - Apps install with winget (commands above) and uninstall from Settings or Bulk Crap Uninstaller.
 - FXCalc is my own app. Windhawk mods are made by other people, so read what a mod does before turning it on.
 
+## Credits
+
+- [winget](https://github.com/microsoft/winget-cli) — the Windows Package Manager every install command on this page uses.
+- [Windhawk](https://windhawk.net/) by Ramen Software and its mod authors — the taskbar, Explorer and Start menu mods.
+- [Wispy Docs](https://wispydocs.pages.dev/windows/) — the Windows install guide linked at the top.
+- Every app links to its own site or repository and belongs to its respective authors.
 
 ## License
 
