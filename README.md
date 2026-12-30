@@ -20,7 +20,7 @@ winget install --exact --id Google.Antigravity
 winget install --exact --id M2Team.NanaZip
 winget install --exact --id DuongDieuPhap.ImageGlass
 winget install --exact --id shinchiro.mpv
-winget install --exact --id Stremio.Stremio.Beta
+winget install --exact --id Stremio.Stremio
 winget install --exact --id Flow-Launcher.Flow-Launcher
 winget install --exact --id amir1376.ABDownloadManager
 winget install --exact --id LocalSend.LocalSend
